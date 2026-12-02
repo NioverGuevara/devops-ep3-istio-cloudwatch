@@ -1,0 +1,22 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+metadata:
+  name: devops-ep3-cluster-v2
+  region: us-east-1
+  version: "1.34"
+iam:
+  serviceRoleARN: arn:aws:iam::447477590996:role/LabRole
+managedNodeGroups:
+  - name: ng-devops
+    instanceType: t3.medium
+    desiredCapacity: 2
+    minSize: 2
+    maxSize: 2
+    iam:
+      instanceRoleARN: arn:aws:iam::447477590996:role/LabRole
+addons:
+  - name: vpc-cni
+  - name: coredns
+  - name: kube-proxy
+  - name: amazon-cloudwatch-observability
+    serviceAccountRoleARN: arn:aws:iam::447477590996:role/LabRole
