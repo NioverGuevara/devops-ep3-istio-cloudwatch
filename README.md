@@ -50,3 +50,6 @@ eksctl delete cluster -f cluster/cluster-ep3.yaml --wait
 ```
 Verificación: `aws eks list-clusters`, `aws elb describe-load-balancers` y
 `aws ec2 describe-instances` deben retornar listas vacías.
+
+## Nota
+Reemplazar `<ACCOUNT_ID>` en `cluster/cluster-ep3.yaml` por el ID de la cuenta del Learner Lab (rol LabRole).
